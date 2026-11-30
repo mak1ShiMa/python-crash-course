@@ -11,15 +11,17 @@ while active:
     login = input("Let me know your name:\n")
     if login in logins:
         print(f"Welcome to the SimRace Tracking Telemetry {login.upper()}\n")
-        print("Let me know for the record what trak you drove today and what your lap time in seconds?:\nPut 'q' to quit")
+        print("Let me know for the record what track you drove today and what your lap time in seconds?:\nPut 'q' to quit")
         db_active = True #flagging
+        name = login.upper()
+        primary_game = primary_game()
+        lap_time = input("Lap time in seconds\n?")  #prept inputs
+        track = input("Track name?\n")
+        wheel_hardware = input("What wheel hardware you use?(moza, logitech, fnatec..)\n")
+        my_lap = DriverProfile(name, primary_game, wheel_hardware)
         while db_active:
-            lap_time = input("Lap time in seconds\n?")  #prept inputs
-            track = input("Track name?\n")
-            wheel_hardware = input("What wheel hardware you use?(moza, logitech, fnatec..)\n")
-            my_lap = DriverProfile(track, lap_time, wheel_hardware)
             my_lap.record_lap_time(track, lap_time) #storing into db data [defined my key to which I will assign values =]
-            print(f"Data we received so far: {my_lap.record_lap_time(track, lap_time)}") #checking is it works
+            print(f"Data we received so far: {my_lap.record_lap_time()}") #checking is it works
             repeat = input("Would you like to let more data (yes/no)")
             if repeat == 'no':
                 db_active = False  #stoping the loop
