@@ -14,7 +14,7 @@ while active:
         print("Let me know for the record what track you drove today and what your lap time in seconds?:\nPut 'q' to quit")
         db_active = True #flagging
         name = login.upper()
-        primary_game = primary_game()
+        game = primary_game.upper()
         lap_time = input("Lap time in seconds\n?")  #prept inputs
         track = input("Track name?\n")
         wheel_hardware = input("What wheel hardware you use?(moza, logitech, fnatec..)\n")
