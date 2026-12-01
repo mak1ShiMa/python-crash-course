@@ -1,6 +1,5 @@
 from pathlib import Path
 from module_driver_profile import DriverProfile
-from module_F1_Driver import F1Driver
 import json
 path = Path ('Exercises/Exercise 1/telemetry_db.json')
 print("Welcome to SimRace Tracking Telemetry DB\n")
